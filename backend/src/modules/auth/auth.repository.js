@@ -16,6 +16,11 @@ exports.verifyUser=(email)=>{
     )
 }
 
+exports.findUserForEmailVerification = async (email) => {
+    return User.findOne({ email })
+        .select('+verificationToken +verificationTokenExpiry');
+};
+
 exports.saveResetToken=(email, token=null, expiry=null, otp=null, otpExpiry=null)=>{
     const update = {};
     if (token !== undefined) update.resetToken = token;

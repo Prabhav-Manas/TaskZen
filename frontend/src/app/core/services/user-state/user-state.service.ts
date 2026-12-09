@@ -21,7 +21,11 @@ export class UserStateService {
       const user=localStorage.getItem('user');
 
       if(user){
-        this.userState.next(JSON.parse(user));
+        try{
+          this.userState.next(JSON.parse(user));
+        }catch{
+          this.clearUser();
+        }
       }
     }
 

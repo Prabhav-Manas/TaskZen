@@ -26,36 +26,37 @@ export class ForgotPasswordComponent implements OnInit{
     
   }
 
-  onSubmit(){
-    if(this.forgotPasswordForm.invalid){
+
+  onSubmit(): void {
+    if (this.forgotPasswordForm.invalid) {
       this.forgotPasswordForm.markAllAsTouched();
-      return
+      return;
     }
 
-    this.loaderService.show('Sending OTP')
+    this.loaderService.show('Sending OTP');
 
-    const payload={
-      email:this.forgotPasswordForm.value.email,
-    }
+    const email = this.forgotPasswordForm.value.email.trim().toLowerCase();
 
-    this.authStateService.setEmail(payload.email);
-    localStorage.setItem('resetEmail', payload.email);
+    this.authStateService.setEmail(email);
+    localStorage.setItem('resetEmail', email);
 
-    this.authService.forgotPassword(payload).subscribe({next:(res)=>{
-      console.log('Forgot-Password:=>', res);
+    this.authService.forgotPassword({ email }).subscribe({
+      next: (res) => {
+        if (res.status === 200) {
+          this.router.navigate(['/auth/otp']);
 
-      if(res.status=200){
-        this.router.navigate(['/auth/otp']);
-        this.toastr.success(res.message, 'Requested OTP Success!');
+          this.toastr.success(res.message, 'OTP Request Successful!');
+        }
+
+        this.loaderService.hide();
+      },
+
+      error: (error) => {
+        console.log('Forgot Password Error:', error);
+        this.toastr.error(error.error?.message || 'Unable to process your request.', 'Forgot Password Failed');
+
+        this.loaderService.hide();
       }
-
-      this.loaderService.hide();
-    }, error:(error)=>{
-      console.log('Error in forgot-password:=>', error);
-      this.toastr.error(error.error.message, 'Requested OTP Failed');
-      
-      this.loaderService.hide();
-    }})
-    this.forgotPasswordForm.reset();
+    });
   }
 }

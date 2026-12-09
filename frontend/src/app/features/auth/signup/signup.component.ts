@@ -69,7 +69,7 @@ export class SignupComponent implements OnInit{
       console.log('Signup Response:=>', res);
 
       if(res.status===201){
-        this.router.navigate(['/']);
+        this.router.navigate(['/auth/signin']);
         this.toastr.success(res.message, 'Sign up Successful!');
       }
 

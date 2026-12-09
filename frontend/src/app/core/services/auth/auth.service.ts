@@ -12,11 +12,14 @@ import { OtpResponse } from '../../models/auth/otp-response';
 import { ResetPasswordRequest } from '../../models/auth/reset-password-request';
 import { ResetPasswordResponse } from '../../models/auth/reset-password-response';
 import { RefreshTokenResponse } from '../../models/auth/refresh-token-response';
+import { SessionService } from '../session/session.service';
+import { finalize, Observable, shareReplay, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
+  private refreshRequest$?: Observable<RefreshTokenResponse>;
 
   constructor(private api: ApiService) { }
 
@@ -28,16 +31,43 @@ export class AuthService {
     return this.api.post<SignInResponse>('auth/signin',data);
   }
 
-  refreshToken() {
-    return this.api.post<RefreshTokenResponse>('auth/refresh-token', {}, {withCredentials: true});
+  // refreshToken() {
+  //   return this.api.post<RefreshTokenResponse>('auth/refresh-token', {});
+  // }
+
+  refreshToken(): Observable<RefreshTokenResponse> {
+    if (!this.refreshRequest$) {
+
+      this.refreshRequest$ = this.api.post<RefreshTokenResponse>(
+        'auth/refresh-token',
+        {}
+      ).pipe(
+
+        finalize(() => {
+          this.refreshRequest$ = undefined;
+        }),
+
+        shareReplay({
+          bufferSize: 1,
+          refCount: false
+        })
+
+      );
+    }
+
+    return this.refreshRequest$;
   }
 
+  // verifyEmail(email: string, token: string) {
+  //   return this.api.get(`auth/verify-email/${email}/${token}`);
+  // }
+
   verifyEmail(email: string, token: string) {
-    return this.api.get(`auth/verify-email/${email}/${token}`, {withCredentials: true});
+    return this.api.get(`auth/verify-email/${encodeURIComponent(email)}/${encodeURIComponent(token)}`);
   }
 
   resendVerification(email: string) {
-    return this.api.post('auth/resend-verification', { email }, {withCredentials: true});
+    return this.api.post('auth/resend-verification', { email });
   }
 
   forgotPassword(data:ForgotPasswordRequest){
@@ -61,6 +91,6 @@ export class AuthService {
   }
 
   signout(){
-    return this.api.post<any>('auth/signout', {}, {withCredentials:true});
+    return this.api.post<{status: number; message: string}>('auth/signout', {});
   }
 }

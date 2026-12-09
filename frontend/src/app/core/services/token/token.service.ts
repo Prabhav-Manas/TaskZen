@@ -15,13 +15,13 @@ export class TokenService {
     return localStorage.getItem('accessToken');
   }
 
-  setRefreshToken(token: string) {
-    localStorage.setItem('refreshToken', token);
-  }
+  // setRefreshToken(token: string) {
+  //   localStorage.setItem('refreshToken', token);
+  // }
 
-  getRefreshToken() {
-    return localStorage.getItem('refreshToken');
-  }
+  // getRefreshToken() {
+  //   return localStorage.getItem('refreshToken');
+  // }
 
   setTokens(access: string) {
     localStorage.setItem('accessToken', access);

@@ -7,12 +7,14 @@ const userSchema=new mongoose.Schema({
     role:{type:String, default:'user'},
 
     isVerified:{type:Boolean, default:false},
-    verificationToken:{type:String},
+    verificationToken:{type:String, select:false},
+    verificationTokenExpiry:{type:Date, select:false},
 
     resetToken:{type:String},
     resetTokenExpiry:{type:Date},
 
     resetOtp:{type:String},
+    resetOtpRequestedAt: {type: Date, default: null},
     resetOtpExpiry:{type:Date},
 
     otpAttempts:{type:Number, default:0},
@@ -23,7 +25,7 @@ const userSchema=new mongoose.Schema({
 
     passwordHistory:[{type:String}],
     
-    refreshToken:{type:String}
+    // refreshToken:{type:String}
 }, {timestamps:true});
 
 module.exports=mongoose.model('User', userSchema);

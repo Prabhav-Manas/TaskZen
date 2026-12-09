@@ -1,77 +1,158 @@
+
 import { Injectable } from '@angular/core';
-import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { catchError, Observable, switchMap, throwError } from 'rxjs';
+
+import {
+  HttpEvent,
+  HttpHandler,
+  HttpInterceptor,
+  HttpRequest,
+  HttpErrorResponse
+} from '@angular/common/http';
+
+import {
+  Observable,
+  catchError,
+  switchMap,
+  throwError
+} from 'rxjs';
+
 import { TokenService } from '../services/token/token.service';
 import { AuthService } from '../services/auth/auth.service';
-import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import { UserStateService } from '../services/user-state/user-state.service';
+import { SessionService } from '../services/session/session.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
+
+  private readonly retryHeader = 'X-Auth-Retry';
+
   constructor(
     private tokenService: TokenService,
     private authService: AuthService,
-    private router: Router,
-    private toastr: ToastrService,
-    private userStateService:UserStateService
+    private sessionService: SessionService
   ) {}
 
-  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+  intercept(
+    req: HttpRequest<any>,
+    next: HttpHandler
+  ): Observable<HttpEvent<any>> {
+
     const token = this.tokenService.getAccessToken();
 
-    // Add Authorization header if access token exists
-    const authReq = token
-      ? req.clone({
-          setHeaders: { Authorization: `Bearer ${token}` },
-          withCredentials: true,
-        })
-      : req.clone({ withCredentials: true });
+    const authReq = this.addCredentials(req, token);
 
     return next.handle(authReq).pipe(
-      catchError((error) => {
-        // 1. Stop infinite loop on refresh token call
-        if (req.url.includes('refresh-token') || req.url.includes('signout')) {
-          this.handleSessionExpired();
+
+      catchError((error: HttpErrorResponse) => {
+
+        if (error.status !== 401) {
           return throwError(() => error);
         }
 
-        // 2. Access token expired → try refresh
-        if (error.status === 401 && this.tokenService.getAccessToken()) {
-          return this.authService.refreshToken().pipe(
-            switchMap((res) => {
-              // Save new access token
-              this.tokenService.setTokens(res.accessToken);
+        if (
+          this.isAuthEndpoint(req.url) ||
+          req.headers.has(this.retryHeader)
+        ) {
+          return throwError(() => error);
+        }
 
-              // Retry original request
-              const newReq = req.clone({
-                setHeaders: { Authorization: `Bearer ${res.accessToken}` },
-                withCredentials: true
-              });
-              return next.handle(newReq);
-            }),
-            catchError((err) => {
-              // Refresh token failed → session expired
-              this.handleSessionExpired();
-              return throwError(() => err);
-            })
+        const requestToken = authReq.headers
+          .get('Authorization')
+          ?.replace(/^Bearer\s+/i, '');
+
+        const currentToken = this.tokenService.getAccessToken();
+
+        // No access token: let the caller or route guard handle it.
+        if (!currentToken) {
+          return throwError(() => error);
+        }
+
+        // Another request has already refreshed the access token.
+        if (requestToken && requestToken !== currentToken) {
+          return next.handle(
+            this.addCredentials(
+              req,
+              currentToken,
+              true
+            )
           );
         }
 
-        return throwError(() => error);
+        // Refresh using the HTTP-only refresh cookie.
+        return this.authService.refreshToken().pipe(
+
+          switchMap((res) => {
+
+            this.tokenService.setAccessToken(res.accessToken);
+
+            this.sessionService.startSession(res.accessToken);
+
+            return next.handle(
+              this.addCredentials(
+                req,
+                res.accessToken,
+                true
+              )
+            );
+          }),
+
+          catchError((refreshError) => {
+
+            this.sessionService.logout(
+              'Your session has expired. Please sign in again.'
+            );
+
+            return throwError(() => refreshError);
+          })
+
+        );
+
       })
+
     );
   }
 
-  private handleSessionExpired() {
-    // Clear all stored tokens / user info
-    this.tokenService.clearTokens();
-    this.userStateService.clearUser();
+  private addCredentials(
+    req: HttpRequest<any>,
+    token: string | null,
+    isRetry = false
+  ): HttpRequest<any> {
 
-    // Optionally show toastr
-    this.toastr.error('Session expired. Please sign in again.', 'Logged Out');
+    let headers = req.headers.delete(this.retryHeader);
 
-    // Redirect to sign-in page
-    this.router.navigate(['/auth/signin']);
+    if (token) {
+      headers = headers.set(
+        'Authorization',
+        `Bearer ${token}`
+      );
+    }
+
+    if (isRetry) {
+      headers = headers.set(this.retryHeader, 'true');
+    }
+
+    return req.clone({
+      headers,
+      withCredentials: true
+    });
+  }
+
+  private isAuthEndpoint(url: string): boolean {
+
+    const authEndpoints = [
+      '/auth/signup',
+      '/auth/signin',
+      '/auth/refresh-token',
+      '/auth/signout',
+      '/auth/verify-email/',
+      '/auth/resend-verification',
+      '/auth/forgot-password',
+      '/auth/verify-otp',
+      '/auth/resend-otp',
+      '/auth/reset-password/'
+    ];
+
+    return authEndpoints.some(endpoint =>
+      url.includes(endpoint)
+    );
   }
 }

@@ -11,23 +11,23 @@ export class ApiService {
 
   constructor(private http:HttpClient) { }
 
-  post<T>(endpoint:string, body:unknown, options?:any){
+  post<T>(endpoint:string, body:unknown){
     return this.http.post<T>(`${this.baseUrl}/${endpoint}`, body, { withCredentials: true });
   }
 
-  get<T>(endpoint:string, options?:any){
+  get<T>(endpoint:string){
     return this.http.get<T>(`${this.baseUrl}/${endpoint}`, { withCredentials: true });
   }
 
-  put<T>(endpoint: string, body: unknown, options?: any) {
+  put<T>(endpoint: string, body: unknown) {
     return this.http.put<T>(`${this.baseUrl}/${endpoint}`, body, { withCredentials: true });
   }
 
-  patch<T>(endpoint: string, body: unknown, options?: any) {
+  patch<T>(endpoint: string, body: unknown) {
     return this.http.patch<T>(`${this.baseUrl}/${endpoint}`, body, { withCredentials: true });
   }
 
-  delete<T>(endpoint: string, options?: any) {
+  delete<T>(endpoint: string) {
     return this.http.delete<T>(`${this.baseUrl}/${endpoint}`, { withCredentials: true });
   }
 }

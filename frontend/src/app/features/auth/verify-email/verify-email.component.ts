@@ -33,27 +33,59 @@ export class VerifyEmailComponent implements OnInit{
     this.verifyEmail();
   }
 
-  verifyEmail(){
-    this.state='loading';
+  // verifyEmail(){
+  //   this.state='loading';
 
-    this.authService.verifyEmail(this.email, this.token).subscribe({next:(res:any)=>{
-      if(res.status===200){
-        this.state='success';
-        this.message=res.message || 'Email verified successfully!'
+  //   this.authService.verifyEmail(this.email, this.token).subscribe({next:(res:any)=>{
+  //     if(res.status===200){
+  //       this.state='success';
+  //       this.message=res.message || 'Email verified successfully!'
 
-        this.toastr.success(res.message, '');
+  //       this.toastr.success(res.message, '');
 
-        // Redirect after 3 sec
+  //       // Redirect after 3 sec
+  //       setTimeout(() => {
+  //         this.router.navigate(['/auth/signin']);
+  //       }, 3000);
+  //     }
+  //   }, error:(error)=>{
+  //     this.state='error';
+  //     this.message=error.error.message || 'Verification Failed!';
+
+  //     this.toastr.error(error.error.message, '');
+  //   }})
+  // }
+
+  verifyEmail(): void {
+    this.state = 'loading';
+    this.message = 'Verifying your email...';
+
+    this.authService.verifyEmail(this.email, this.token).subscribe({
+
+      next: (res: any) => {
+        // A successful 2xx HTTP response means the API call succeeded.
+        // Do not depend on res.status being present in the response body.
+        this.state = 'success';
+        this.message = res?.message || 'Email verified successfully!';
+
+        this.toastr.success(this.message, 'Email Verified');
+
         setTimeout(() => {
           this.router.navigate(['/auth/signin']);
         }, 3000);
-      }
-    }, error:(error)=>{
-      this.state='error';
-      this.message=error.error.message || 'Verification Failed!';
+      },
 
-      this.toastr.error(error.error.message, '');
-    }})
+      error: (error) => {
+        this.state = 'error';
+
+        this.message =
+          error?.error?.message ||
+          'Email verification failed. The link may be invalid or expired.';
+
+        this.toastr.error(this.message, 'Verification Failed');
+      }
+
+    });
   }
 
   resendEmail(){

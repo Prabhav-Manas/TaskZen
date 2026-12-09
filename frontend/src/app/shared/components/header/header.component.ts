@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 import { LoaderService } from 'src/app/core/services/loader/loader.service';
+import { SessionService } from 'src/app/core/services/session/session.service';
 import { TokenService } from 'src/app/core/services/token/token.service';
 import { UserStateService } from 'src/app/core/services/user-state/user-state.service';
 
@@ -14,7 +15,7 @@ import { UserStateService } from 'src/app/core/services/user-state/user-state.se
 export class HeaderComponent implements OnInit{
   isSidebarOpen = false;
 
-  constructor(private authService:AuthService, private tokenService:TokenService, private router:Router, private toastr:ToastrService, private loaderService:LoaderService, private userStateService:UserStateService){}
+  constructor(private authService:AuthService, private tokenService:TokenService, private router:Router, private toastr:ToastrService, private loaderService:LoaderService, private userStateService:UserStateService, private sessionService:SessionService){}
 
   ngOnInit(): void {
     
@@ -29,26 +30,37 @@ export class HeaderComponent implements OnInit{
   }
 
   logout(){
-    this.loaderService.show('Signing out');
+    // this.loaderService.show('Signing out');
 
-    this.authService.signout().subscribe({next:(res)=>{
-      if(res.status===200){
-        this.tokenService.clearTokens();
-        this.router.navigate(['/']);
+    // this.authService.signout().subscribe({next:(res)=>{
+    //   if(res.status===200){
+    //     this.tokenService.clearTokens();
+    //     this.router.navigate(['/']);
 
-        this.toastr.success(res.message, 'Sign out Sucessful!');
+    //     this.toastr.success(res.message, 'Sign out Sucessful!');
 
-        this.userStateService.clearUser();
+    //     this.userStateService.clearUser();
+    //   }
+
+    //   this.loaderService.hide();
+    // }, error:(error)=>{
+    //   this.tokenService.clearTokens(); //still logout
+    //   this.router.navigate(['/']);
+
+    //   this.toastr.error(error.error.message, 'Sign out Error!');
+
+    //   this.loaderService.hide();
+    // }})
+
+
+    this.sessionService.signout().subscribe({
+      next: () => {
+        this.toastr.success('You have signed out successfully.', 'Signed Out');
+      },
+      error: (error:any) => {
+        console.log('Signout Error:', error);
+        this.toastr.warning('Your local session was cleared, but the server could not confirm signout.', 'Signed Out');
       }
-
-      this.loaderService.hide();
-    }, error:(error)=>{
-      this.tokenService.clearTokens(); //still logout
-      this.router.navigate(['/']);
-
-      this.toastr.error(error.error.message, 'Sign out Error!');
-
-      this.loaderService.hide();
-    }})
+    });
   }
 }
