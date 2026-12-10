@@ -226,17 +226,17 @@ Production environment variables and secrets are configured through the respecti
 - Search & filter projects
 
 ## 📌 Status
-✅ Authentication & Authorization
-✅ Email Verification
-✅ Password Recovery with OTP
-✅ Refresh Token Rotation
-✅ Session Management
-✅ Automatic Logout
-✅ Project CRUD
-✅ Member Management
-✅ Docker Configuration
-✅ CI/CD Integration
-🚧 Task Management (Planned)
+- ✅ Authentication & Authorization
+- ✅ Email Verification
+- ✅ Password Recovery with OTP
+- ✅ Refresh Token Rotation
+- ✅ Session Management
+- ✅ Automatic Logout
+- ✅ Project CRUD
+- ✅ Member Management
+- ✅ Docker Configuration
+- ✅ CI/CD Integration
+- 🚧 Task Management (Planned)
 
 TaskZen is actively evolving with a focus on security, scalability, maintainability, and user experience.
 
