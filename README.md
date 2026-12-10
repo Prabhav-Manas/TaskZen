@@ -5,33 +5,41 @@
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
 # 🚀 TaskZen: Plan | Trace | Achieve - Project Management Application
-TaskZen is a modern full-stack Project Management application built with the **MEAN** stack. It enables teams to securely manage projects, collaborate with members, and streamline workflows through a scalable architecture, robust authentication system, and production-ready development practices.
+TaskZen is a modern full-stack Project Management application built using the MEAN stack (MongoDB, Express.js, Angular, and Node.js). It enables users to manage projects, collaborate with team members, and streamline project workflows through a modular architecture and secure authentication system.
+
+The application focuses on building a scalable backend, implementing robust authentication and session management, and following production-oriented development practices with Docker and CI/CD automation.
 
 ## ✨ Features
 ### 🔐 Authentication and Security
 - User sign up with email verification
-- Secure sign in with JWT (Access + Refresh Tokens)
-- HTTP-only cookie-based refresh token
-- Refresh token rotation mechanism
+- Secure sign in with JWT-based authentication
+- Short-lived Access Tokens and Refresh Tokens
+- HTTP-only cookie-based refresh token storage
+- Refresh token rotation to prevent refresh token reuse
+- SHA-256 hashing of refresh tokens before database storage
+- MongoDB-backed session management
+- Session-based signout and server-side session revocation
+- Automatic access-token renewal using Angular HTTP Interceptor
+- Automatic logout when the session expires or refresh authentication fails
+- Absolute session lifetime enforcement
 - Account locked after multiple failed sign in attempts
 - Rate limiting on authentication endpoints to prevent brute-force attacks
 - Forgot & Reset password with OTP verification via registered email
-- Token blacklisting for secure signout
-- Angular HTTP Interceptor for token auto-refresh
+- Secure email verification and verification email resend functionality
 - Route Guards for protected navigation
 
 ### 📁 Project Management
 - Create Project
-- Edit Project
+- Edit Existing Project
 - Delete Project
 - View Project Details
 - Assign multiple members to project
 - Add project members
 - Track project status (Active / Completed)
-- Real-time UI refresh after CRUD operations
+- Real-time UI updates after CRUD operations
 
 ### 👥 User Management
-- Fetch all users
+- Fetch registered users
 - Assign members to project
 - Multi-select dropdown for team collaboration
 - Avatar initials for users
@@ -41,7 +49,7 @@ TaskZen is a modern full-stack Project Management application built with the **M
 - Project details page
 - Team member cards
 - Loader & popup notifications
-- Reusable components
+- Reusable UI components
 
 #### Reusable Components
 - Header
@@ -66,31 +74,78 @@ TaskZen is a modern full-stack Project Management application built with the **M
 - Express.js
 - MongoDB
 - Mongoose
+- JSON Web Tokens (JWT)
+- bcryptjs
+- Crypto (Cryptographic Utilities)
+
+### Email & Communication
+- Brevo API for transactional emails.
+- Email-based account verification.
+- OTP-based password recovery.
 
 ### Containerization & CI/CD
 - Docker
 - Docker Compose
 - GitHub Actions
 
+### Deployment
+- Frontend: Netlify
+- Backend: Render
+- Database: MongoDB Atlas
+
 ## 🧩 Architecture Highlights
 ### Frontend Architecture
-- Modular Angular Architecture
-- Core / Features / Shared modules
-- HTTP Interceptor
-- Route Guards
-- Centralized API Service
+- Modular Angular architecture
+- Core, Features, and Shared module organization
+- Centralized API service for HTTP communication
+- HTTP Interceptor for attaching authentication credentials and refreshing access tokens
+- Route Guards for protected navigation
+- Dedicated Authentication, Session, Token, and User State services
+- RxJS-based asynchronous state management
+- Reusable components and services
 
 ### Backend Architecture
-- Module-based architecture
-- Controller → Service → Repository pattern
-- JWT Authentication
-- Middleware-based error handling
+- Modular, feature-based backend architecture
+- Controller → Service → Repository design pattern
+- RESTful API development using Express.js
+- JWT-based authentication and authorization
+- MongoDB and Mongoose for persistent data management
+- Dedicated session model for refresh-token lifecycle management
+- Centralized error-handling middleware
+- Authentication middleware and request validation
+- Secure password hashing using bcrypt
 
-## 🔐 Authentication Flow
-1) User sign in → receives Access Token + Refresh Token (HTTP-only cookie)
-2) Access Token used for API Request
-3) On Expiry (Access Token) → interceptor calls Refresh Token API
-4) Backend validates refresh token and issues a new access token
+## 🔐 Authentication & Session Management
+TaskZen implements a JWT-based authentication system with refresh-token rotation and server-side session management.
+
+### Authentication Workflow
+- Sign Up: User registers with their name, email, and password.
+- Email Verification: A cryptographically generated verification token is sent to the registered email address.
+- Sign In: After successful email verification, the user can authenticate using their credentials.
+- Token Generation: The backend generates a short-lived Access Token and a Refresh Token.
+- Secure Refresh Token Storage: The Refresh Token is stored in an HTTP-only cookie, while its SHA-256 hash is persisted in the MongoDB Session collection.
+- Authenticated Requests: The Angular HTTP Interceptor attaches the Access Token to protected API requests.
+- Automatic Token Refresh: When the Access Token expires, the interceptor initiates the Refresh Token API request.
+- Refresh Token Rotation: The backend validates the existing session and rotates the refresh token, issuing a new Access Token and Refresh Token.
+- Session Expiry: Sessions are subject to refresh-token expiry and an absolute session lifetime.
+- Sign Out: The backend revokes the current session and clears the refresh-token cookie.
+
+### Session Security Highlights
+
+Security Mechanism          Implementation
+Access Token                Short-lived JWT
+Refresh Token               JWT stored in HTTP-only cookie
+Refresh Token Storage       SHA-256 hash in MongoDB
+Token Rotation              Refresh token replaced after successful refresh
+Session Management          Dedicated MongoDB Session collection
+Session Revocation          Server-side session revocation
+Automatic Logout            Triggered when session renewal fails or the session expires
+Absolute Session Lifetime   30 days
+Access Token Lifetime       15 minutes
+Refresh Token Lifetime      7 days
+
+#### Security Note:
+Refresh tokens are never stored in browser localStorage. The backend validates session ownership, token validity, revocation status, expiry, and stored token hash before issuing a new access token.
 
 # 🐳 Docker Support
 TaskZen is fully containerized for local development, production, and CI pipelines.
@@ -155,24 +210,40 @@ docker compose -f docker-compose.prod.yml up --build
 docker compose -f docker-compose.ci.yml up --build
 ```
 
+### 🌐 Live Deployment
+TaskZen uses the following deployment infrastructure:
+- Frontend: Netlify
+- Backend: Render
+- Database: MongoDB Atlas
+
+Production environment variables and secrets are configured through the respective deployment platform dashboards rather than committed to the repository.
+
 ## 🚀 Upcoming Features
 - Task Management
-- Auto Logout on session expiry
 - Activity logs
 - Notifications
 - File attachments
 - Search & filter projects
 
 ## 📌 Status
-✅ Authentication System
+✅ Authentication & Authorization
+✅ Email Verification
+✅ Password Recovery with OTP
+✅ Refresh Token Rotation
+✅ Session Management
+✅ Automatic Logout
 ✅ Project CRUD
 ✅ Member Management
-🚧 Task Management (In Progress)
+✅ Docker Configuration
+✅ CI/CD Integration
+🚧 Task Management (Planned)
 
-→ Actively Improving & Scaling TaskZen for better performance and user experience.
+TaskZen is actively evolving with a focus on security, scalability, maintainability, and user experience.
 
 ## 👤 Author
-Developed by **Prabhav Manas** Full-Stack Developer (MEAN)
+Developed by **Prabhav Manas** Full-Stack Developer (MEAN Stack)
 
 ## Contact Info
 #### Email: prabhavmanas17@gmail.com
+
+⭐ If you find TaskZen interesting, consider giving the repository a star!
