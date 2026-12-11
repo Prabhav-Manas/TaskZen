@@ -1,17 +1,17 @@
+
 /* ==============================
    HEADER / NAVBAR
 ================================= */
 
 .navbar {
+  position: relative;
+  z-index: 10;
   min-height: 68px;
   padding-top: 8px;
   padding-bottom: 8px;
-  position: relative;
-  z-index: 10;
 }
 
 .bgHeaderColor {
-  /* background: linear-gradient(110deg, #172554 0%, #1e3a8a 50%, #2563eb 100%); */
   background: linear-gradient(110deg, #0f172a, #172554, #0f172a);
   box-shadow: 0 3px 14px rgba(30, 58, 138, 0.18);
 }
@@ -35,8 +35,8 @@
 .taskzen-logo {
   display: block;
   width: auto;
-  height: 40px;
   max-width: 180px;
+  height: 40px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -56,7 +56,7 @@
   color: #fff;
   font-size: 19px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .menu-toggle:hover {
@@ -79,20 +79,20 @@
 }
 
 .user-avatar {
+  display: flex;
   width: 40px;
   height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.7) !important;
   border-radius: 50%;
   background: linear-gradient(145deg, #a8c5ff, #7399f5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: #fff;
   font-size: 15px;
   font-weight: 700;
-  color: #fff;
   cursor: pointer;
-  border: 2px solid rgba(255, 255, 255, 0.7) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .user-avatar:hover {
@@ -107,17 +107,17 @@
 }
 
 /* ==============================
-   DROPDOWN
+   USER DROPDOWN
 ================================= */
 
 .dropdown-menu {
   min-width: 175px;
   margin-top: 12px !important;
   padding: 6px;
+  overflow: hidden;
   border: 1px solid #edf0f5;
   border-radius: 12px;
   background: #fff;
-  overflow: hidden;
 }
 
 .dropdown-header {
@@ -148,19 +148,18 @@
   position: fixed;
   top: 0;
   left: 0;
-  height: 100dvh;
+  z-index: 1000;
   width: min(320px, 85vw);
   max-width: 100%;
-  background: #fff;
-  z-index: 1000;
+  height: 100vh;
+  height: 100dvh;
   padding: 22px 20px;
+  overflow-y: auto;
+  background: #fff;
   box-shadow: 8px 0 30px rgba(0, 0, 0, 0.12);
   transform: translateX(-105%);
   visibility: hidden;
-  transition:
-    transform 0.3s ease,
-    visibility 0.3s ease;
-  overflow-y: auto;
+  transition: transform 0.3s ease, visibility 0.3s ease;
 }
 
 .mobile-sidebar.open {
@@ -169,12 +168,13 @@
 }
 
 /* Sidebar Header */
+
 .sidebar-header {
   display: flex;
+  min-height: 60px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 60px;
   margin-bottom: 30px;
   padding-bottom: 16px;
   border-bottom: 1px solid #edf0f5;
@@ -185,16 +185,17 @@
   width: 160px;
   max-width: calc(100% - 48px);
   height: 52px;
+  min-width: 0;
+  flex: 0 1 auto;
   object-fit: contain;
   object-position: left center;
-  flex: 0 1 auto;
-  min-width: 0;
 }
 
 .sidebar-close-btn {
+  display: flex;
   width: 35px;
   height: 35px;
-  display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border-radius: 9px;
@@ -202,7 +203,7 @@
   color: #596273;
   font-size: 17px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .sidebar-close-btn:hover {
@@ -213,22 +214,23 @@
 /* Sidebar Menu */
 
 .sidebar-menu {
-  list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .sidebar-menu li {
   display: flex;
   align-items: center;
-  padding: 13px 14px;
   margin-bottom: 7px;
+  padding: 13px 14px;
   border-radius: 10px;
   color: #515b6b;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .sidebar-menu li:not(.sidebar-menu-heading):hover {
@@ -239,13 +241,13 @@
 
 .sidebar-menu li i {
   width: 18px;
-  font-size: 16px;
   color: #71809b;
+  font-size: 16px;
 }
 
 .sidebar-menu-heading {
-  padding: 0 14px !important;
   margin-bottom: 12px !important;
+  padding: 0 14px !important;
   color: #a0a8b5 !important;
   font-size: 10px !important;
   font-weight: 700 !important;
@@ -260,11 +262,11 @@
 .sidebar-overlay {
   position: fixed;
   inset: 0;
+  z-index: 999;
   width: 100%;
   height: 100%;
   background: rgba(15, 23, 42, 0.48);
   backdrop-filter: blur(2px);
-  z-index: 999;
   animation: overlayFade 0.25s ease;
 }
 
@@ -283,28 +285,25 @@
 ================================= */
 
 @media (max-width: 576px) {
-
   .navbar {
     min-height: 62px;
-    padding-left: 12px !important;
     padding-right: 15px !important;
+    padding-left: 12px !important;
   }
 
   .menu-toggle {
     display: flex;
   }
 
-  /* Navbar logo */
   .taskzen-logo {
-    height: 36px;
     max-width: 150px;
+    height: 36px;
   }
 
-  /* Sidebar logo */
   .timezen-logo {
     width: 150px;
-    height: 48px;
     max-width: calc(100% - 48px);
+    height: 48px;
   }
 
   .user-avatar {
@@ -316,14 +315,30 @@
   .mobile-sidebar {
     padding: 18px 16px;
   }
-
 }
 
 @media (min-width: 577px) {
-
   .navbar {
-    padding-left: 24px !important;
     padding-right: 24px !important;
+    padding-left: 24px !important;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle,
+  .user-avatar,
+  .logout-item,
+  .mobile-sidebar,
+  .sidebar-close-btn,
+  .sidebar-menu li {
+    transition: none;
   }
 
+  .sidebar-overlay {
+    animation: none;
+  }
 }

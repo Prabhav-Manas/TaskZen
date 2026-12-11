@@ -1,22 +1,43 @@
+
+/* ==============================
+   NOT FOUND PAGE
+================================= */
+
 .not-found-container {
-  height: 100vh;
   display: flex;
+  min-height: 100vh;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
 
-  h1 {
-    font-size: 6rem;
-    margin: 0;
-  }
+.not-found-container h1 {
+  margin: 0;
+  font-size: clamp(4rem, 12vw, 6rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
 
-  h2 {
-    margin: 0;
-  }
+.not-found-container h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+}
 
-  button {
-    cursor: pointer;
-    padding: 10px 20px;
+.not-found-container button {
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 576px) {
+  .not-found-container {
+    gap: 12px;
+    padding: 20px 16px;
   }
 }
