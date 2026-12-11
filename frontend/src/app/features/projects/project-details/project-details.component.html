@@ -1,146 +1,348 @@
 <div class="container-fluid py-4" *ngIf="project">
   <app-header></app-header>
 
-  <!-- Project Header -->
+  <!-- PROJECT HEADER -->
   <div class="row mb-4">
     <div class="col-12">
       <app-card>
-        <div class="row align-items-start g-3">
+        <div class="project-header">
+          <!-- Project Information -->
+          <div class="project-header-content">
+            <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+              <div class="project-icon-wrapper"><i class="fa fa-folder-open"></i></div>
 
-          <!-- Left -->
-          <div class="col-12 col-md-8">
-            <div class="project-icon d-flex flex-wrap align-items-center gap-2 mb-1">
-              <i class="fa fa-folder-open"></i>
+              <div class="project-title-wrapper">
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                  <h4 class="project-title mb-0">{{ project.name }}</h4>
 
-              <h4 class="mb-0 fw-semibold">
-                {{ project.name }}
-              </h4>
+                  <span class="project-status" [ngClass]="{
+                      'status-active': project.status === 'active',
+                      'status-completed': project.status === 'completed'
+                    }"
+                  >
+                    <span class="status-dot"></span>
+                    {{ project.status || 'Active' }}
+                  </span>
+                </div>
 
-              <span class="badge"
-                [ngClass]="{
-                  'bg-success': project.status === 'active',
-                  'bg-secondary': project.status === 'completed'
-                }">
-                {{ project.status || 'Active' }}
-              </span>
+                <p class="project-subtitle mb-0">Project Workspace</p>
+              </div>
             </div>
 
-            <p class="text-muted mb-0">
-              {{ project.description || 'No description available' }}
-            </p>
+            <p class="project-description mb-0">{{ project.description || 'No description available' }}</p>
           </div>
 
-          <!-- Right -->
-          <div class="col-12 col-md-4">
-            <div class="d-flex flex-column flex-sm-row gap-2 justify-content-md-end">
+          <!-- Project Actions -->
+          <div class="project-header-actions">
+            <app-button label="Edit Project" class="btn btn-outline-dark btn-sm action-button" (click)="onClickEdit($event)"></app-button>
 
-              <app-button
-                label="Edit Project"
-                class="btn btn-sm btn-outline-dark w-100 w-sm-auto action-button"
-                (click)="onClickEdit($event)">
-              </app-button>
-
-              <app-button
-                label="Delete Project"
-                class="btn btn-sm btn-outline-danger w-100 w-sm-auto action-button"
-                (click)="onDeleteProject(project)">
-              </app-button>
-
-            </div>
+            <app-button label="Delete Project" class="btn btn-outline-danger btn-sm action-button" (click)="onDeleteProject(project)"></app-button>
           </div>
-
         </div>
       </app-card>
     </div>
   </div>
 
 
-  <!-- Stats -->
+  <!-- PROJECT STATISTICS -->
   <div class="row mb-4">
-    
+    <!-- Total Tasks -->
     <div class="col-12 col-sm-6 col-md-4 mb-3">
-      <app-card bgCardColor="info" textColor="white" title="Total tasks">
-        <div class="text-center">
-          <h3 class="fw-semibold">{{ project.totalTasks || 0 }}</h3>
+      <app-card>
+        <div class="project-stat-card">
+          <div class="stat-icon stat-icon-info"><i class="fa fa-tasks"></i></div>
+
+          <div class="stat-content">
+            <p class="stat-label">Total Tasks</p>
+
+            <h3 class="stat-value">{{ project.totalTasks || 0 }}</h3>
+
+            <small class="stat-description">Tasks in this project</small>
+          </div>
         </div>
       </app-card>
     </div>
 
+    <!-- Completed Tasks -->
     <div class="col-12 col-sm-6 col-md-4 mb-3">
-      <app-card bgCardColor="success" textColor="white" title="Completed">
-        <div class="text-center">
-          <h3 class="fw-semibold">{{ project.completedTasks || 0 }}</h3>
+      <app-card>
+        <div class="project-stat-card">
+          <div class="stat-icon stat-icon-success"><i class="fa fa-check-circle"></i></div>
+
+          <div class="stat-content">
+            <p class="stat-label">Completed Tasks</p>
+
+            <h3 class="stat-value">{{ project.completedTasks || 0 }}</h3>
+
+            <small class="stat-description">Successfully completed</small>
+          </div>
         </div>
       </app-card>
     </div>
 
+    <!-- Team Members -->
     <div class="col-12 col-sm-6 col-md-4 mb-3">
-      <app-card bgCardColor="primary" textColor="white" title="Members">
-        <div class="text-center">
-          <h3 class="fw-semibold">{{ project.members.length }}</h3>
+      <app-card>
+        <div class="project-stat-card">
+          <div class="stat-icon stat-icon-primary"><i class="fa fa-users"></i></div>
+
+          <div class="stat-content">
+            <p class="stat-label">Team Members</p>
+
+            <h3 class="stat-value">{{ project.members.length }}</h3>
+
+            <small class="stat-description">People in this workspace</small>
+          </div>
         </div>
       </app-card>
     </div>
-
   </div>
 
 
-  <!-- Members -->
+  <!-- TEAM MEMBERS -->
   <div class="row mb-4">
     <div class="col-12">
       <app-card>
+        <!-- Section Header -->
+        <div class="section-header mb-4">
+          <div>
+            <h5 class="section-title mb-1"><i class="fa fa-users me-2"></i> Team Members</h5>
 
-        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
-          <h5 class="fw-semibold mb-0">Team Members</h5>
+            <p class="section-subtitle mb-0">Manage your project team and assign tasks.</p>
+          </div>
 
-          <app-button
-            label="Add Member"
-            class="btn btn-outline-dark btn-sm"
-            (click)="onAddMember()">
-          </app-button>
+          <app-button label="Add Member" class="btn btn-primary btn-sm add-member-button" (click)="onAddMember()"></app-button>
         </div>
 
+        <!-- Members Grid -->
         <div class="row">
-          <div
-            class="col-12 col-sm-6 col-md-4 col-lg-3 mb-3"
-            *ngFor="let member of project.members">
-
-            <div class="member-card shadow p-4 rounded position-relative">
-
-              <!-- Add Task Button -->
-              <div class="task-button">
-                <app-button
-                  label="+ Add Task"
-                  class="btn btn-outline-success btn-sm add-task-btn" (click)="onAddTask()">
-                </app-button>
-              </div>
-
-              <!-- Avatar + Name -->
-              <div class="d-flex align-items-center gap-3 mb-2">
-                <div class="avatar text-center">
-                  {{ member.fullname?.charAt(0) }}
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-3" *ngFor="let member of project.members">
+            <div class="member-card">
+              <!-- Member Header -->
+              <div class="member-card-header">
+                <div class="member-avatar">
+                  {{ member.fullname.charAt(0).toUpperCase() }}
                 </div>
 
-                <div>
-                  <h6 class="mb-0 fw-semibold">
-                    {{ member.fullname }}
-                  </h6>
+                <div class="member-info">
+                  <h6 class="member-name mb-1">{{ member.fullname }}</h6>
+
+                  <span class="member-role">Project Member</span>
                 </div>
               </div>
 
-              <!-- Email -->
-              <small class="text-muted">
-                <strong>Email:</strong> {{ member.email }}
-              </small>
+              <!-- Member Email -->
+              <div class="member-email">
+                <i class="fa fa-envelope"></i> <span>{{ member.email }}</span>
+              </div>
 
+              <!-- Add Task Action -->
+              <div class="member-card-footer">
+                <app-button label="+ Add Task" class="btn btn-outline-success btn-sm add-task-btn" (click)="onAddTask(member)"></app-button>
+              </div>
             </div>
-
           </div>
         </div>
-
       </app-card>
     </div>
   </div>
+
+
+<!-- Project Tasks -->
+<div class="row mb-4">
+  <div class="col-12">
+    <app-card>
+      <!-- Header -->
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+        <h5 class="fw-semibold mb-0">
+          Project Tasks <span class="badge bg-primary ms-2">{{ tasks.length }}</span>
+        </h5>
+      </div>
+
+      <!-- Loading -->
+      <div *ngIf="isTasksLoading" class="text-center py-4">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+
+        <p class="text-muted mt-2 mb-0">Loading project tasks...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!isTasksLoading && tasks.length === 0" class="text-center py-5">
+        <i class="fa fa-clipboard-list fa-3x text-muted mb-3"></i>
+
+        <h6 class="fw-semibold">No Tasks Found</h6>
+
+        <p class="text-muted mb-0">No tasks have been created for this project yet.</p>
+      </div>
+
+      <!-- SEARCH TASK BY TITLE -->
+      <div class="mb-3">
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa fa-search"></i></span>
+
+          <input type="text" class="form-control" placeholder="Search tasks by title..." [(ngModel)]="searchTaskTitle">
+
+          <button *ngIf="searchTaskTitle" type="button" class="btn btn-outline-secondary" (click)="searchTaskTitle = ''">
+            Clear
+          </button>
+        </div>
+
+        <div *ngIf="!isTasksLoading && tasks.length > 0 && filteredTasks.length === 0">
+          <p class="text-muted mb-0">No tasks match your search or selected filters.</p>
+        </div>
+      </div>
+
+      <div class="d-flex gap-5 align-items-center my-4">
+        <!-- TASK SORTING -->
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <label for="taskSort" class="form-label mb-0 text-nowrap">Sort By:</label>
+
+          <select id="taskSort" class="form-select form-select-sm" style="max-width: 220px;" [(ngModel)]="selectedSort">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="dueDate">Due Date (Earliest First)</option>
+            <option value="priority">Priority (High to Low)</option>
+          </select>
+        </div>
+
+        <!-- TASK STATUS FILTERING -->
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="text-muted small align-self-center me-1">Status:</span>
+
+          <button type="button" class="btn btn-sm" [ngClass]="selectedStatus === 'all' ? 'btn-primary' : 'btn-outline-primary'" (click)="selectedStatus = 'all'">
+            All
+          </button>
+
+          <button type="button" class="btn btn-sm" [ngClass]="selectedStatus === 'pending' ? 'btn-primary' : 'btn-outline-primary'" (click)="selectedStatus = 'pending'">
+            Pending
+          </button>
+
+          <button type="button" class="btn btn-sm" [ngClass]="selectedStatus === 'in-progress' ? 'btn-primary' : 'btn-outline-primary'" (click)="selectedStatus = 'in-progress'">
+            In Progress
+          </button>
+
+          <button type="button" class="btn btn-sm" [ngClass]="selectedStatus === 'completed' ? 'btn-primary' : 'btn-outline-primary'" (click)="selectedStatus = 'completed'">
+            Completed
+          </button>
+        </div>
+
+        <div *ngIf="!isTasksLoading && tasks.length > 0 && filteredTasks.length === 0" class="text-center py-4">
+          <p class="text-muted mb-0">No tasks found for this status.</p>
+        </div>
+
+
+        <!-- TASK PRIORITY FILTERING -->
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="text-muted small align-self-center me-1">Priority:</span>
+
+          <button type="button" class="btn btn-sm" [ngClass]="selectedPriority === 'all' ? 'btn-dark' : 'btn-outline-dark'" (click)="selectedPriority = 'all'">
+            All
+          </button>
+
+          <button type="button" class="btn btn-sm" [ngClass]="selectedPriority === 'low' ? 'btn-success' : 'btn-outline-success'" (click)="selectedPriority = 'low'">
+            Low
+          </button>
+
+          <button type="button" class="btn btn-sm" [ngClass]="selectedPriority === 'medium' ? 'btn-warning' : 'btn-outline-warning'" (click)="selectedPriority = 'medium'">
+            Medium
+          </button>
+
+          <button type="button" class="btn btn-sm" [ngClass]="selectedPriority === 'high' ? 'btn-danger' : 'btn-outline-danger'" (click)="selectedPriority = 'high'">
+            High
+          </button>
+        </div>
+
+        <div class="" *ngIf="!isTasksLoading && tasks.length > 0 && filteredTasks.length === 0">
+          <p class="text-muted mb-0">No tasks match the selected filters.</p>
+        </div>
+      </div>
+
+      <!-- Task Cards -->
+      <div class="row g-3" *ngIf="!isTasksLoading && tasks.length > 0">
+        <div class="col-12 col-md-6 col-xl-4" *ngFor="let task of filteredTasks">
+          <div class="card h-100 shadow-sm task-card">
+            <div class="card-body">
+              <!-- Task Title + Priority -->
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <h6 class="fw-semibold mb-0">{{ task.taskTitle }}</h6>
+
+                <span class="badge" [ngClass]="{
+                  'bg-success': task.priority === 'low',
+                  'bg-warning text-dark': task.priority === 'medium',
+                  'bg-danger': task.priority === 'high'}"
+                >
+                  {{ task.priority | titlecase }}
+                </span>
+              </div>
+
+              <!-- Description -->
+              <p class="text-muted small mb-3">{{ task.description || 'No description available.' }}</p>
+
+              <hr>
+
+              <!-- Assigned Member -->
+              <div class="mb-2">
+                <small class="text-muted">Assigned To</small>
+
+                <div class="fw-medium">{{ task.assignedTo.fullname }}</div>
+              </div>
+
+              <!-- Status -->
+              <div class="mb-2">
+                <small class="text-muted">Status</small>
+
+                <div class="mb-3">
+                  <span class="badge" [ngClass]="{
+                    'bg-secondary': task.status === 'pending',
+                    'bg-primary': task.status === 'in-progress',
+                    'bg-success': task.status === 'completed'}"
+                  >
+                    {{ task.status | titlecase }}
+                  </span>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Task Status</label>
+
+                  <select class="form-select form-select-sm" [value]="task.status" 
+                    [disabled]="isUpdatingTaskStatus && updatingTaskId === task._id"
+                    (change)="onUpdateTaskStatus(task._id, $any($event.target).value)"
+                  >
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                  </select>
+
+                  <small class="text-muted" *ngIf="isUpdatingTaskStatus && updatingTaskId === task._id">
+                    Updating status...
+                  </small>
+                </div>
+              </div>
+
+              <!-- Due Date -->
+              <div>
+                <small class="text-muted">Due Date</small>
+
+                <div class="fw-medium">{{ task.dueDate ? (task.dueDate | date:'dd MMM yyyy') : 'Not specified' }}</div>
+              </div>
+
+              <!-- Task Actions -->
+              <div class="d-flex justify-content-around gap-2 mt-3">
+                <button type="button" class="btn btn-outline-primary btn-sm" (click)="onViewTask(task._id)"><i class="fa fa-eye me-1"></i>View Details</button>
+                
+                <button type="button" class="btn btn-outline-warning btn-sm" (click)="onEditTask(task)"><i class="fa fa-edit me-1"></i>Edit Task</button>
+
+                <button type="button" class="btn btn-outline-danger btn-sm" (click)="onDeleteTask(task)"><i class="fa fa-trash me-1"></i>Delete Task</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </app-card>
+  </div>
+</div>
 
 
   <!-- Activity -->
@@ -162,12 +364,207 @@
 
 </div>
 
-
+<!-- Create New Task Modal -->
 <app-modal [isOpen]="isModalOpen" (closemodal)="closemodal()">
-  <div [formGroup]="taskForm">
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmitTask()">
+    <!-- Modal Heading -->
+    <h5 class="fw-semibold mb-3">Create New Task</h5>
+
+    <!-- Task Title -->
     <app-form-input label="Task Title" controlName="taskTitle" type="text" [form]="taskForm"></app-form-input>
-    <app-textarea label="Description" controlName="description" type="text" [form]="taskForm"></app-textarea>
-    <app-form-input label="Due Date" controlName="dueDate" type="date-time" [form]="taskForm"></app-form-input>
-    <app-multi-select label="Priority" [form]="taskForm" controlName="priority"></app-multi-select>
+
+    <!-- Description -->
+    <app-textarea label="Description" controlName="description" [form]="taskForm"></app-textarea>
+
+    <!-- Assigned Member -->
+    <div class="mb-3">
+      <label class="form-label">Assigned To</label>
+
+      <select class="form-select" formControlName="assignedTo" [ngClass]="{'is-invalid': taskForm.get('assignedTo')?.invalid && taskForm.get('assignedTo')?.touched}">
+        <option value="" disabled>Select Team Member</option>
+        <option *ngFor="let member of project.members" [value]="member._id">{{ member.fullname }}</option>
+      </select>
+
+      <small class="text-danger" *ngIf="taskForm.get('assignedTo')?.invalid && taskForm.get('assignedTo')?.touched">
+        Please select a team member.
+      </small>
+    </div>
+
+    <!-- Due Date -->
+    <app-form-input label="Due Date" controlName="dueDate" type="date" [form]="taskForm"></app-form-input>
+
+    <!-- Priority -->
+    <div class="mb-3">
+      <label class="form-label">Priority</label>
+
+      <select class="form-select" formControlName="priority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+
+    <!-- Modal Actions -->
+    <div class="d-flex justify-content-end gap-2 mt-4">
+      <button type="button" class="btn btn-outline-secondary" (click)="closemodal()">Cancel</button>
+
+      <button type="submit" class="btn btn-primary" [disabled]="taskForm.invalid || isTaskSubmitting">{{isTaskSubmitting ? 'Creating Task...' : 'Create Task'}}</button>
+    </div>
+  </form>
+</app-modal>
+
+
+<!-- View Single Task Details -->
+<app-modal [isOpen]="isViewTaskModalOpen" (closemodal)="closeViewTaskModal()">
+  <h5 class="fw-semibold mb-4">Task Details</h5>
+
+  <!-- Loading -->
+  <div *ngIf="isTaskDetailsLoading" class="text-center py-4">
+    <div class="spinner-border text-primary"></div>
+
+    <p class="text-muted mt-2">Loading task details...</p>
+  </div>
+
+  <!-- Task Details -->
+  <div *ngIf="!isTaskDetailsLoading && selectedTask">
+    <div class="mb-3">
+      <label class="text-muted small">Task Title</label>
+
+      <h5>{{ selectedTask.taskTitle }}</h5>
+    </div>
+
+    <div class="mb-3">
+      <label class="text-muted small">Description</label>
+
+      <p>{{ selectedTask.description || 'No description available.' }}</p>
+    </div>
+
+    <div class="mb-3">
+      <label class="text-muted small">Assigned To</label>
+
+      <p class="fw-medium">{{ selectedTask.assignedTo.fullname }}</p>
+
+      <small class="text-muted">{{ selectedTask.assignedTo.email }}</small>
+    </div>
+
+    <div class="mb-3">
+      <label class="text-muted small">Created By</label>
+
+      <p class="fw-medium">{{ selectedTask.createdBy.fullname }}</p>
+
+      <small class="text-muted">{{ selectedTask.createdBy.email }}</small>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-6">
+        <label class="text-muted small">Priority</label>
+
+        <p>{{ selectedTask.priority | titlecase }}</p>
+      </div>
+
+      <div class="col-6">
+        <label class="text-muted small">Status</label>
+
+        <p>{{ selectedTask.status | titlecase }}</p>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="text-muted small">Due Date</label>
+
+      <p>{{ selectedTask.dueDate ? (selectedTask.dueDate | date:'dd MMM yyyy') : 'Not specified' }}</p>
+    </div>
+
+    <div class="mb-3">
+      <label class="text-muted small">Created At</label>
+
+      <p>{{ selectedTask.createdAt | date:'dd MMM yyyy, h:mm a' }}</p>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+      <button type="button" class="btn btn-outline-secondary" (click)="closeViewTaskModal()">Close</button>
+    </div>
+  </div>
+</app-modal>
+
+
+<!-- Edit Task Modal -->
+ <app-modal [isOpen]="isEditTaskModalOpen" (closemodal)="closeEditTaskModal()">
+  <h5 class="fw-semibold mb-4">Edit Task</h5>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onUpdateTask()">
+    <!-- Task Title -->
+    <div class="mb-3">
+      <label class="form-label">Task Title</label>
+
+      <input type="text" class="form-control" formControlName="taskTitle" placeholder="Enter task title">
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+
+      <textarea class="form-control" rows="3" formControlName="description" placeholder="Enter task description"></textarea>
+    </div>
+
+    <!-- Assigned Member -->
+    <div class="mb-3">
+      <label class="form-label">Assign To</label>
+      <select class="form-select" formControlName="assignedTo">
+        <option value="">Select member</option>
+
+        <option *ngFor="let member of project.members" [value]="member._id">{{ member.fullname }}</option>
+      </select>
+    </div>
+
+    <!-- Priority -->
+    <div class="mb-3">
+      <label class="form-label">Priority</label>
+
+      <select class="form-select" formControlName="priority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+
+    <!-- Due Date -->
+    <div class="mb-4">
+      <label class="form-label">Due Date</label>
+
+      <input type="date" class="form-control" formControlName="dueDate">
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-outline-secondary" (click)="closeEditTaskModal()">
+        Cancel
+      </button>
+
+      <button type="submit" class="btn btn-primary" [disabled]="taskForm.invalid || isTaskUpdating">
+        {{ isTaskUpdating ? 'Updating...' : 'Update Task' }}
+      </button>
+    </div>
+  </form>
+</app-modal>
+
+
+<!-- DELETE TASK MODAL -->
+ <app-modal [isOpen]="isDeleteTaskModalOpen" (closemodal)="closeDeleteTaskModal()">
+  <div class="text-center py-3">
+    <i class="fa fa-exclamation-triangle text-danger fs-1 mb-3"></i>
+
+    <h5 class="fw-semibold">Delete Task?</h5>
+
+    <p class="text-muted">Are you sure you want to delete <strong>{{ deletingTask?.taskTitle }}</strong>? This action cannot be undone.</p>
+
+    <div class="d-flex justify-content-center gap-2 mt-4">
+      <button type="button" class="btn btn-outline-secondary" [disabled]="isDeletingTask" (click)="closeDeleteTaskModal()">
+        Cancel
+      </button>
+
+      <button type="button" class="btn btn-danger" [disabled]="isDeletingTask" (click)="confirmDeleteTask()">
+        {{ isDeletingTask ? 'Deleting...' : 'Delete Task' }}
+      </button>
+    </div>
   </div>
 </app-modal>

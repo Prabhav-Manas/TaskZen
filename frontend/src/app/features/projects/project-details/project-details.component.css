@@ -37,3 +37,398 @@
   font-size: 11px;
   line-height: 1;
 }
+
+.add-task-btn:hover{
+  color:#fff
+}
+
+
+/* ========================================
+   PROJECT HEADER
+======================================== */
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.project-header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+  font-size: 21px;
+}
+
+.project-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #212529;
+  overflow-wrap: anywhere;
+}
+
+.project-subtitle {
+  color: #8b95a1;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.project-description {
+  color: #6c757d;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 750px;
+}
+
+.project-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.action-button {
+  white-space: nowrap;
+}
+
+
+/* ========================================
+   PROJECT STATUS
+======================================== */
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-active {
+  background: #e8f7ee;
+  color: #198754;
+}
+
+.status-completed {
+  background: #f0f1f3;
+  color: #6c757d;
+}
+
+
+/* ========================================
+   PROJECT STATISTICS
+======================================== */
+
+.project-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-height: 115px;
+  padding: 16px 18px;
+
+  background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.project-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #c5d8f5;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+}
+
+/* Statistic Icons */
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+  font-size: 21px;
+}
+
+.stat-icon-info {
+  background: #e8f4ff;
+  color: #0d6efd;
+}
+
+.stat-icon-success {
+  background: #e8f7ee;
+  color: #198754;
+}
+
+.stat-icon-primary {
+  background: #f0edff;
+  color: #6954c9;
+}
+
+/* Statistic Content */
+
+.stat-content {
+  min-width: 0;
+}
+
+.stat-label {
+  color: #6c757d;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  color: #212529;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.stat-description {
+  color: #929ba7;
+  font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+  .project-stat-card {
+    min-height: 100px;
+    padding: 14px;
+    gap: 13px;
+    border-radius: 12px;
+  }
+
+  .stat-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    font-size: 19px;
+  }
+
+  .stat-value {
+    font-size: 23px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+  }
+}
+
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #212529;
+}
+
+.section-title i {
+  color: #0d6efd;
+}
+
+.section-subtitle {
+  color: #8b95a1;
+  font-size: 12px;
+}
+
+.add-member-button {
+  white-space: nowrap;
+  color: #fff;
+}
+
+
+/* ========================================
+   MEMBER CARD
+======================================== */
+
+.member-card {
+  height: 100%;
+  padding: 17px;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-3px);
+  border-color: #c9dafa;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.06);
+}
+
+.member-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-bottom: 17px;
+}
+
+.member-avatar {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #eaf2ff;
+  color: #0d6efd;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.member-info {
+  min-width: 0;
+}
+
+.member-name {
+  color: #212529;
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.member-role {
+  color: #9aa1a9;
+  font-size: 11px;
+}
+
+.member-email {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 36px;
+  color: #6c757d;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.member-email i {
+  margin-top: 3px;
+  color: #9aa1a9;
+}
+
+.member-card-footer {
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #f0f1f3;
+}
+
+.add-task-btn {
+  width: 100%;
+}
+
+.add-task-btn:hover{
+  color:#fff
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 767px) {
+
+  .project-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .project-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .project-header-actions app-button {
+    flex: 1;
+  }
+
+  .project-title {
+    font-size: 18px;
+  }
+
+  .section-header {
+    align-items: flex-start;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .section-header {
+    flex-direction: column;
+  }
+
+  .add-member-button {
+    width: 100%;
+  }
+
+  .project-header-actions {
+    flex-direction: column;
+  }
+
+  .project-header-actions app-button {
+    width: 100%;
+  }
+
+}
+
+
+.task-card {
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08) !important;
+}

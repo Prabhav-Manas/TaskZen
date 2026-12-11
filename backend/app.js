@@ -7,6 +7,7 @@ const cookieParser = require('cookie-parser');
 const authRoutes=require('./src/modules/auth/auth.routes');
 const userRoutes=require('./src/modules/user/user.routes');
 const projectRoutes=require('./src/modules/project/project.routes');
+const taskRoutes = require('./src/modules/task/task.routes');
 const {errorHandler}=require('./src/middleware/error.middleware');
 
 const app=express();
@@ -47,6 +48,7 @@ app.use(bodyParser.urlencoded({extended:true}));
 app.use('/api/auth', authRoutes);
 app.use('/api/project', projectRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/tasks', taskRoutes);
 
 // Error Handler
 app.use(errorHandler);
