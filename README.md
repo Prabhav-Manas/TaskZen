@@ -4,10 +4,13 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
-# 🚀 TaskZen: Plan | Trace | Achieve - Project Management Application
-TaskZen is a modern full-stack Project Management application built using the MEAN stack (MongoDB, Express.js, Angular, and Node.js). It enables users to manage projects, collaborate with team members, and streamline project workflows through a modular architecture and secure authentication system.
+# 🚀 TaskZen: Plan | Trace | Achieve
+## A Full-Stack Project & Task Management Application
+TaskZen is a modern full-stack Project and Task Management application built using the MEAN stack (MongoDB, Express.js, Angular, and Node.js). It provides a centralized platform for managing projects, organizing tasks, collaborating with team members, and tracking project workflows.
 
-The application focuses on building a scalable backend, implementing robust authentication and session management, and following production-oriented development practices with Docker and CI/CD automation.
+The application follows a modular architecture with a strong emphasis on secure authentication, session management, scalable backend development, reusable frontend components, and production-oriented engineering practices.
+
+TaskZen is being developed with Docker containerization and CI/CD automation to support consistent development, testing, and deployment workflows.
 
 ## ✨ Features
 ### 🔐 Authentication and Security
@@ -36,20 +39,38 @@ The application focuses on building a scalable backend, implementing robust auth
 - Assign multiple members to project
 - Add project members
 - Track project status (Active / Completed)
-- Real-time UI updates after CRUD operations
+- Display project statistics
+- Fetch and display project-related information
+- UI updates after successful project operations
 
-### 👥 User Management
+### 📝 Task Management
+- Create tasks within a project
+- Fetch and display tasks associated with a project
+- View individual task details
+- Project-specific task listing
+- Dedicated task management services and API integration
+- Integration of task information with project details
+
+### 👥 User & Team Management
 - Fetch registered users
 - Assign members to project
 - Multi-select dropdown for team collaboration
+- Display team member information
 - Avatar initials for users
+- Project member management
 
 ### 🧾 UI/UX
 - Responsive dashboard layout
+- Responsive header and navigation
+- Mobile sidebar navigation
+- Dashboard with Quick Actions and Recent Projects
 - Project details page
+- Project statistics cards
 - Team member cards
-- Loader & popup notifications
+- Task listing and task details views
+- Loader and popup notifications
 - Reusable UI components
+- Responsive layouts using Bootstrap and custom CSS
 
 #### Reusable Components
 - Header
@@ -97,12 +118,15 @@ The application focuses on building a scalable backend, implementing robust auth
 ### Frontend Architecture
 - Modular Angular architecture
 - Core, Features, and Shared module organization
+- Feature-based organization for Authentication, Dashboard, Projects, and Tasks
 - Centralized API service for HTTP communication
 - HTTP Interceptor for attaching authentication credentials and refreshing access tokens
 - Route Guards for protected navigation
 - Dedicated Authentication, Session, Token, and User State services
+- Dedicated Project and Task services for API integration
 - RxJS-based asynchronous state management
 - Reusable components and services
+- Responsive UI built using Bootstrap and custom CSS
 
 ### Backend Architecture
 - Modular, feature-based backend architecture
@@ -146,6 +170,17 @@ Refresh Token Lifetime      7 days
 
 #### Security Note:
 Refresh tokens are never stored in browser localStorage. The backend validates session ownership, token validity, revocation status, expiry, and stored token hash before issuing a new access token.
+
+## 📝 Task Management Workflow
+TaskZen extends project management with project-specific task management capabilities.
+
+### Current Task Workflow
+- Create Task: Users can create tasks within a project.
+- Fetch Project Tasks: The application retrieves tasks associated with the selected project.
+- Display Tasks: Retrieved tasks are displayed within the project interface.
+- View Task Details: Users can access individual task details.
+
+The task management module is designed to integrate with the existing project architecture, allowing project-related tasks to be managed within their respective project contexts.
 
 # 🐳 Docker Support
 TaskZen is fully containerized for local development, production, and CI pipelines.
@@ -219,7 +254,6 @@ TaskZen uses the following deployment infrastructure:
 Production environment variables and secrets are configured through the respective deployment platform dashboards rather than committed to the repository.
 
 ## 🚀 Upcoming Features
-- Task Management
 - Activity logs
 - Notifications
 - File attachments
@@ -236,7 +270,7 @@ Production environment variables and secrets are configured through the respecti
 - ✅ Member Management
 - ✅ Docker Configuration
 - ✅ CI/CD Integration
-- 🚧 Task Management (Planned)
+- ✅ Task Management (Planned)
 
 TaskZen is actively evolving with a focus on security, scalability, maintainability, and user experience.
 
