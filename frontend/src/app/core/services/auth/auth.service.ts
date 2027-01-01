@@ -12,7 +12,6 @@ import { OtpResponse } from '../../models/auth/otp-response';
 import { ResetPasswordRequest } from '../../models/auth/reset-password-request';
 import { ResetPasswordResponse } from '../../models/auth/reset-password-response';
 import { RefreshTokenResponse } from '../../models/auth/refresh-token-response';
-import { SessionService } from '../session/session.service';
 import { finalize, Observable, shareReplay, tap } from 'rxjs';
 
 @Injectable({
