@@ -1,19 +1,6 @@
 import { Injectable } from '@angular/core';
-
-import {
-  HttpEvent,
-  HttpHandler,
-  HttpInterceptor,
-  HttpRequest,
-  HttpErrorResponse
-} from '@angular/common/http';
-
-import {
-  Observable,
-  catchError,
-  switchMap,
-  throwError
-} from 'rxjs';
+import {HttpEvent, HttpHandler, HttpInterceptor, HttpRequest, HttpErrorResponse} from '@angular/common/http';
+import {Observable, catchError, switchMap, throwError} from 'rxjs';
 
 import { TokenService } from '../services/token/token.service';
 import { AuthService } from '../services/auth/auth.service';
